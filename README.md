@@ -19,4 +19,4 @@ openai/gpt-oss-20b via Groq API
 <!-- Verdict from coded rule only; AI output validated; estimate not valuation; no condition claims; synthetic data only. -->
 
 ## Live App Link
-<!-- Paste your Streamlit Community Cloud URL here. -->
+<!-- Paste your Streamlit Community Cloud URL here. -->https://sanjay2007-tech-used-car-assistant-app-fspnzr.streamlit.app/

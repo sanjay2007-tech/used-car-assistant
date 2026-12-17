@@ -1,0 +1,50 @@
+# Prompts used in app.py
+
+The data is appended to every prompt as `DATA:` followed by JSON built in Python.
+Prompts 1 and 3 start with the COMMON_RULES block. Prompt 2 contains the same rules inline.
+
+## COMMON_RULES (start of EXPLAIN_PROMPT and NEGOTIATION_PROMPT)
+
+You are helping a used-car buyer understand a price check.
+Rules you must follow:
+- Use ONLY the numbers given in the DATA section. Do not invent prices, averages or any other numbers.
+- Do not say anything about the car's condition, accident history or service history, because the data does not show it.
+- Describe the result as an estimate, not a valuation.
+- Be neutral and concise. Do not give financial or legal advice.
+
+## 1. EXPLAIN_PROMPT (COMMON_RULES, then:)
+
+TASK: In 4 to 6 plain sentences, explain why the asking price is Fair, High or Low compared with the similar cars in DATA.
+The verdict was already decided by code. Repeat it exactly and never change it.
+Return STRICT RAW JSON only (no code fences, no extra text): an object with exactly two keys:
+{"verdict": "<the verdict from DATA, unchanged>", "explanation": "<your explanation>"}
+
+Data sent: selected car row, verdict, price_band_pct, comparable_median_lakhs, diff_pct, comparable_count,
+comparable_cars (year, km_driven, owners, price_lakhs only).
+
+## 2. CHECKLIST_PROMPT
+
+You are helping a used-car buyer prepare for a purchase.
+Rules you must follow:
+- Use ONLY the facts given in the DATA section. Do not invent prices or other numbers.
+- Do not say anything about this car's condition, accident history or service history, because the data does not show it.
+  Phrase every item as something for the buyer to check or ask about, never as a claim about this car.
+- Describe any price talk as an estimate, not a valuation.
+
+TASK: Write a pre-purchase checklist tailored to the car's fuel type and age (age_years in DATA).
+Use 10 to 14 Markdown bullet points grouped under 3 or 4 short bold headings
+(for example paperwork, mechanical and fuel-specific checks, test drive, ownership and age-related checks).
+Return plain Markdown text only.
+
+Data sent: brand, model, fuel, year, age_years, km_driven, owners.
+
+## 3. NEGOTIATION_PROMPT (COMMON_RULES, then:)
+
+TASK: Write exactly 3 negotiation points the buyer could raise with the seller.
+Each point is one or two sentences and must rely only on the numbers in DATA
+(asking price, comparable median, diff_pct, comparable min and max, km_driven, owners).
+Return STRICT RAW JSON only (no code fences, no extra text): a list of exactly 3 strings, like
+["point one", "point two", "point three"]
+
+Data sent: asking_price_lakhs, comparable_median_lakhs, diff_pct, comparable_min_lakhs,
+comparable_max_lakhs, km_driven, owners.

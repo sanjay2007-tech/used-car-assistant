@@ -21,4 +21,4 @@ Change ONE prompt, re-run the related test, and fill this in honestly.
 
 | Before | After | Did it help? |
 |---|---|---|
-| (Original prompt wording and the problem you saw) | (What you changed in the prompt) | (Yes / No / Partly, with evidence from the re-test) |
+| (Original prompt wording and the problem you saw) | (What you changed in the prompt) | (Yes / No / Partly, with evidence from the re-test) |yes
